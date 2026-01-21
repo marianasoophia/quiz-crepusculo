@@ -2,6 +2,10 @@ import csv
 from datetime import datetime
 import os
 
+print("\nQuiz Crepúsculo")
+print("Descubra quem é seu namorado na saga!")
+
+
 def resultados_gerados_csv(vencedor_do_quiz):
     arquivo_resultados_gerados = "resultados_gerados.csv"
 
@@ -20,8 +24,6 @@ def resultados_gerados_csv(vencedor_do_quiz):
                 
         print(f"\nResultado salvo em {arquivo_resultados_gerados}!")
 
-    except Exception as erros_causados:
-        print(f"\nOcorreu um erro: {erros_causados}")
     except FileNotFoundError:
         print(f"Arquivo {arquivo_resultados_gerados} não encontrado")
     except PermissionError:
@@ -56,7 +58,7 @@ def rodar_quiz(arquivo_das_perguntas):
 
         if linha[0].isdigit() and ")" in linha[:4]:
             pergunta_atual += 1
-            print(linha)
+            print("\n" + linha)
 
 
             personagens_do_quiz = {}
@@ -96,14 +98,14 @@ def rodar_quiz(arquivo_das_perguntas):
     personagens_empatados = [personagem for personagem, pontos in pontuacoes.items() if pontos == maior_pontuacao]
 
     if len(personagens_empatados) > 1:
-        print("Pergunta extra!")
+        print("\nPergunta extra!")
        
 
         try:
             with open("pergunta_desempate.txt", "r", encoding="utf-8") as g:
                 pergunta_do_desempate = g.readlines()
             
-            print(f"\nHouve um empate entre: {', '.join(personagens_empatados)}")
+            print(f"Houve um empate entre: {', '.join(personagens_empatados)}")
             print(f"\n{pergunta_do_desempate[0].strip()}") 
             
             opcoes_finais = {}
@@ -139,11 +141,18 @@ def rodar_quiz(arquivo_das_perguntas):
 
     resultados_gerados_csv(vencedor_do_empate)
 
-    print("\n" + "_"*40)
+    print("\n" + "-"*60)
     print("\nResultado final")
-    print("_"*40)
     
     print(f"\nSeu namorado em Crepúsculo seria: {vencedor_do_empate.upper()}!")
 
 
-rodar_quiz("perguntas.txt")
+if __name__ == "__main__":
+    while True:
+        rodar_quiz("perguntas.txt")
+    
+        reiniciar = input("\nDeseja jogar de novo? (s/n): ").lower().strip()
+        if reiniciar != 's':
+            print("Tchau! Obrigado por jogar.")
+            break
+
